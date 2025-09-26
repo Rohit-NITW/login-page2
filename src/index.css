@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Mental Health Support System Design Tokens - Calming & Therapeutic Colors
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Core therapeutic palette */
+    --background: 220 25% 97%;
+    --foreground: 225 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 225 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 15% 15%;
+
+    /* Calming primary - soft therapeutic blue */
+    --primary: 210 85% 65%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 210 65% 85%;
+    --primary-glow: 210 85% 75%;
+
+    /* Gentle secondary - warm sage */
+    --secondary: 150 25% 88%;
+    --secondary-foreground: 225 15% 25%;
+
+    /* Soothing muted tones */
+    --muted: 220 15% 95%;
+    --muted-foreground: 225 10% 55%;
+
+    /* Calm accent - gentle lavender */
+    --accent: 260 25% 88%;
+    --accent-foreground: 225 15% 25%;
+
+    /* Gentle warning/error states */
+    --destructive: 350 65% 65%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Soft borders and inputs */
+    --border: 220 20% 90%;
+    --input: 220 20% 94%;
+    --ring: 210 85% 65%;
+
+    --radius: 1rem;
+
+    /* Therapeutic gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(210 85% 65%), hsl(260 60% 70%));
+    --gradient-soft: linear-gradient(180deg, hsl(220 25% 97%), hsl(210 35% 95%));
+    --gradient-hero: linear-gradient(135deg, hsl(210 85% 65%), hsl(260 60% 70%), hsl(180 45% 75%));
+    
+    /* Calming shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(210 85% 65% / 0.15);
+    --shadow-glow: 0 0 40px hsl(210 85% 75% / 0.3);
+    --shadow-card: 0 8px 32px -8px hsl(225 15% 15% / 0.08);
+    
+    /* Smooth transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-gentle: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    --sidebar-background: 220 25% 96%;
+    --sidebar-foreground: 225 15% 25%;
+    --sidebar-primary: 210 85% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 20% 92%;
+    --sidebar-accent-foreground: 225 15% 25%;
+    --sidebar-border: 220 20% 88%;
+    --sidebar-ring: 210 85% 65%;
+  }
+
+  .dark {
+    /* Dark mode with calming night tones */
+    --background: 225 20% 8%;
+    --foreground: 220 15% 92%;
+
+    --card: 225 15% 12%;
+    --card-foreground: 220 15% 92%;
+
+    --popover: 225 15% 12%;
+    --popover-foreground: 220 15% 92%;
+
+    --primary: 210 85% 70%;
+    --primary-foreground: 225 20% 8%;
+    --primary-soft: 210 45% 25%;
+    --primary-glow: 210 85% 80%;
+
+    --secondary: 225 15% 18%;
+    --secondary-foreground: 220 15% 85%;
+
+    --muted: 225 12% 15%;
+    --muted-foreground: 225 8% 65%;
+
+    --accent: 260 20% 20%;
+    --accent-foreground: 220 15% 85%;
+
+    --destructive: 350 65% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 225 12% 18%;
+    --input: 225 12% 18%;
+    --ring: 210 85% 70%;
+    
+    /* Dark mode gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(210 85% 70%), hsl(260 60% 75%));
+    --gradient-soft: linear-gradient(180deg, hsl(225 20% 8%), hsl(225 15% 12%));
+    --gradient-hero: linear-gradient(135deg, hsl(210 85% 70%), hsl(260 60% 75%), hsl(180 45% 70%));
+    
+    --shadow-soft: 0 4px 20px -4px hsl(210 85% 70% / 0.2);
+    --shadow-glow: 0 0 40px hsl(210 85% 80% / 0.15);
+    --shadow-card: 0 8px 32px -8px hsl(0 0% 0% / 0.3);
+
+    --sidebar-background: 225 15% 10%;
+    --sidebar-foreground: 220 15% 85%;
+    --sidebar-primary: 210 85% 70%;
+    --sidebar-primary-foreground: 225 20% 8%;
+    --sidebar-accent: 225 12% 15%;
+    --sidebar-accent-foreground: 220 15% 85%;
+    --sidebar-border: 225 12% 18%;
+    --sidebar-ring: 210 85% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Smooth scrolling for better UX */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  /* Therapeutic interaction states */
+  .hover-lift {
+    @apply transition-all duration-300 hover:translate-y-[-2px] hover:shadow-[var(--shadow-soft)];
+  }
+  
+  .focus-therapeutic {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all duration-200;
+  }
+  
+  /* Background utilities */
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .bg-gradient-soft {
+    background: var(--gradient-soft);
+  }
+  
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  /* Shadow utilities */
+  .shadow-therapeutic {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+}
